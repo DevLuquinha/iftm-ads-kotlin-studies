@@ -1,61 +1,43 @@
 package com.example.employeemanagement
 
 import android.os.Bundle
-import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
-import com.example.employeemanagement.data.Employee
+import com.example.employeemanagement.repository.BackupRepository
+import com.example.employeemanagement.repository.EmployeeRepository
+import com.example.employeemanagement.ui.navigation.AppNavigation
 import com.example.employeemanagement.ui.theme.EmployeeManagementTheme
+import com.example.employeemanagement.viewmodel.EmployeeViewModel
 import com.google.firebase.Firebase
 import com.google.firebase.firestore.firestore
 
 class MainActivity : ComponentActivity() {
+    private lateinit var viewModel: EmployeeViewModel
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val db = Firebase.firestore
+        enableEdgeToEdge()
+
+        // Firestore (main database) and the backup file, each one with its repository
+        val database = Firebase.firestore
+        val employeeRepository = EmployeeRepository(database)
+        val backupRepository = BackupRepository(applicationContext)
+        viewModel = EmployeeViewModel(employeeRepository, backupRepository)
+
         setContent {
-            LaunchedEffect(Unit) {
-                val employeeTest = Employee(
-                    "12345678987",
-                    "Lucas Emmanuel",
-                    20,
-                    19.99
-                )
-
-                db.collection("employees")
-                    .document(employeeTest.cpf)
-                    .set(employeeTest)
-                    .addOnSuccessListener {
-                        Log.i("TEST-DEV", "A new employee was added successfully!")
-                    }
-                    .addOnFailureListener {
-                        error -> Log.i("TEST-DEV", "Something was wrong! Error: $error")
-                    }
+            EmployeeManagementTheme {
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    AppNavigation(
+                        viewModel = viewModel,
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
             }
-
-            MainScreen()
         }
-    }
-}
-
-@Composable
-fun MainScreen() {
-    Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
-    ) {
-        Text("Hello World!")
     }
 }
