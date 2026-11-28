@@ -1,0 +1,50 @@
+package com.example.employeemanagement.repository
+
+import android.util.Log
+import com.example.employeemanagement.data.Employee
+import com.example.employeemanagement.data.FirestoreProperties
+import com.google.firebase.firestore.FirebaseFirestore
+
+class EmployeeRepository(private val database: FirebaseFirestore) {
+    fun insert(employee: Employee, callback: (Boolean) -> Unit) {
+        database.collection(FirestoreProperties.COLLECTION_EMPLOYEES)
+            .whereEqualTo(FirestoreProperties.FIELD_CPF, employee.cpf)
+            .get()
+            .addOnSuccessListener { querySnapshot ->
+                // 1. Check if the employee already exists
+                if (!querySnapshot.isEmpty) {
+                    callback(false)
+                } else {
+                    database.collection(FirestoreProperties.COLLECTION_EMPLOYEES)
+                        .document(employee.cpf)
+                        .set(employee)
+                        .addOnSuccessListener {
+                            Log.i("TEST-DEV", "A new employee was added successfully!")
+                            callback(true)
+                        }
+                        .addOnFailureListener { error ->
+                            Log.e("TEST-DEV", "Something was wrong! Error: $error")
+                            callback(false)
+                        }
+                }
+            }
+            .addOnFailureListener { error ->
+                Log.e("TEST-DEV", "Something was wrong! Error: $error")
+                callback(false)
+            }
+    }
+
+    fun update(employee: Employee, callback: (Boolean) -> Unit) {
+        database.collection(FirestoreProperties.COLLECTION_EMPLOYEES)
+            .document(employee.cpf)
+            .set(employee)
+            .addOnSuccessListener {
+                Log.i("TEST-DEV", "The employee was updated successfully!")
+                callback(true)
+            }
+            .addOnFailureListener { error ->
+                Log.e("TEST-DEV", "Something was wrong! Error: $error")
+                callback(false)
+            }
+    }
+}
