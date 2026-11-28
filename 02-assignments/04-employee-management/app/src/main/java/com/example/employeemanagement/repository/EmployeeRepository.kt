@@ -23,13 +23,13 @@ class EmployeeRepository(private val database: FirebaseFirestore) {
                             callback(true)
                         }
                         .addOnFailureListener { error ->
-                            Log.e("TEST-DEV", "Something was wrong! Error: $error")
+                            Log.e("TEST-DEV", "Something went wrong! Error: $error")
                             callback(false)
                         }
                 }
             }
             .addOnFailureListener { error ->
-                Log.e("TEST-DEV", "Something was wrong! Error: $error")
+                Log.e("TEST-DEV", "Something went wrong! Error: $error")
                 callback(false)
             }
     }
@@ -43,8 +43,81 @@ class EmployeeRepository(private val database: FirebaseFirestore) {
                 callback(true)
             }
             .addOnFailureListener { error ->
-                Log.e("TEST-DEV", "Something was wrong! Error: $error")
+                Log.e("TEST-DEV", "Something went wrong! Error: $error")
                 callback(false)
+            }
+    }
+
+    fun delete(cpf: String, callback: (Boolean) -> Unit) {
+        database.collection(FirestoreProperties.COLLECTION_EMPLOYEES)
+            .document(cpf)
+            .delete()
+            .addOnSuccessListener {
+                Log.i("TEST-DEV", "The employee was deleted successfully!")
+                callback(true)
+            }
+            .addOnFailureListener { error ->
+                Log.e("TEST-DEV", "Something went wrong! Error: $error")
+                callback(false)
+            }
+    }
+
+    fun findAll(callback: (List<Employee>) -> Unit) {
+        database.collection(FirestoreProperties.COLLECTION_EMPLOYEES)
+            .get()
+            .addOnSuccessListener { querySnapshot ->
+                val employees = mutableListOf<Employee>()
+
+                for (document in querySnapshot) {
+                    employees.add(document.toObject(Employee::class.java))
+                }
+
+                Log.i("TEST-DEV", "The list of employees was recovered successfully!")
+                callback(employees)
+            }
+            .addOnFailureListener { error ->
+                Log.e("TEST-DEV", "Something went wrong! Error: $error")
+                callback(emptyList())
+            }
+    }
+
+    fun findByCpf(cpf: String, callback: (Employee?) -> Unit) {
+        database.collection(FirestoreProperties.COLLECTION_EMPLOYEES)
+            .whereEqualTo(FirestoreProperties.FIELD_CPF, cpf)
+            .get()
+            .addOnSuccessListener { querySnapshot ->
+                val employees = mutableListOf<Employee>()
+
+                for (document in querySnapshot) {
+                    employees.add(document.toObject(Employee::class.java))
+                }
+
+                Log.i("TEST-DEV", "The search of employees was done successfully!")
+                callback(employees.firstOrNull())
+            }
+            .addOnFailureListener { error ->
+                Log.e("TEST-DEV", "Something went wrong! Error: $error")
+                callback(null)
+            }
+    }
+
+    fun findBySector(sector: String, callback: (List<Employee>) -> Unit) {
+        database.collection(FirestoreProperties.COLLECTION_EMPLOYEES)
+            .whereEqualTo(FirestoreProperties.FIELD_SECTOR, sector)
+            .get()
+            .addOnSuccessListener { querySnapshot ->
+                val employees = mutableListOf<Employee>()
+
+                for (document in querySnapshot) {
+                    employees.add(document.toObject(Employee::class.java))
+                }
+
+                Log.i("TEST-DEV", "The search of employees by sector was done successfully!")
+                callback(employees)
+            }
+            .addOnFailureListener { error ->
+                Log.e("TEST-DEV", "Something went wrong! Error: $error")
+                callback(emptyList())
             }
     }
 }
