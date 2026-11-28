@@ -57,7 +57,6 @@ class EmployeeViewModel(
     }
 
     fun highestSalary(callback: (Employee?) -> Unit) {
-        // findAll, then callback(employees.maxByOrNull { it.salary })
         employeeRepository.findAll { employees ->
             callback(employees.maxByOrNull { it.salary })
         }
