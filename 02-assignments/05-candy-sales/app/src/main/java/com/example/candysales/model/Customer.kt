@@ -1,7 +1,7 @@
 package com.example.candysales.model
 
 data class Customer(
-    var cpnj: String = "",
+    var cnpj: String = "",
     var name: String = "",
     var phone: String = "",
     var address: String = "",
