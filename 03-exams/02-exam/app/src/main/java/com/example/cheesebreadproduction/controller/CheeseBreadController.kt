@@ -103,6 +103,30 @@ class CheeseBreadController {
         )
     }
 
+    fun update(cheeseBread: CheeseBread, onSuccess: () -> Unit, onError: (Exception) -> Unit) {
+        val resultMap = validate(cheeseBread)
+        if (resultMap.isNotEmpty()) {
+            onError(Exception(resultMap.values.first()))
+            return
+        }
+
+        checkBranchExists(
+            cheeseBread.branchId,
+            onExists = {
+                database.collection(FirestoreProperties.COLLECTION_CHEESE_BREADS)
+                    .document(cheeseBread.cheeseBreadId)
+                    .set(cheeseBread)
+                    .addOnSuccessListener {
+                        onSuccess()
+                    }
+                    .addOnFailureListener { error ->
+                        onError(error)
+                    }
+            },
+            onError
+        )
+    }
+
     private fun checkBranchExists(
         branchId: String,
         onExists: () -> Unit,
