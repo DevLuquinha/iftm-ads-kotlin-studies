@@ -65,4 +65,84 @@ class BranchController {
                 onError(error)
             }
     }
+
+    fun update(branch: Branch, onSuccess: () -> Unit, onError: (Exception) -> Unit) {
+        val resultMap = validate(branch)
+        if (resultMap.isNotEmpty()) {
+            onError(Exception(resultMap.values.first()))
+            return
+        }
+
+        database.collection(FirestoreProperties.COLLECTION_BRANCHES)
+            .document(branch.branchId)
+            .set(branch)
+            .addOnSuccessListener {
+                onSuccess()
+            }
+            .addOnFailureListener { error ->
+                onError(error)
+            }
+    }
+
+    fun findAll(onSuccess: (List<Branch>) -> Unit, onError: (Exception) -> Unit) {
+        database.collection(FirestoreProperties.COLLECTION_BRANCHES)
+            .get()
+            .addOnSuccessListener { querySnapshot ->
+                val branches = mutableListOf<Branch>()
+                for (document in querySnapshot) {
+                    branches.add(document.toObject(Branch::class.java))
+                }
+
+                onSuccess(branches)
+            }
+            .addOnFailureListener {
+                onError(it)
+            }
+    }
+
+    fun delete(branchId: String, onSuccess: () -> Unit, onError: (Exception) -> Unit) {
+        database.collection(FirestoreProperties.COLLECTION_CHEESE_BREADS)
+            .whereEqualTo(FirestoreProperties.FIELD_BRANCH_ID, branchId)
+            .get()
+            .addOnSuccessListener { querySnapshot ->
+                if (querySnapshot.isEmpty) {
+                    deleteBranchDocument(branchId, onSuccess, onError)
+                } else {
+                    val total = querySnapshot.size()
+                    var finished = 0
+                    var failed = false
+                    for (document in querySnapshot) {
+                        document.reference.delete()
+                            .addOnSuccessListener {
+                                finished++
+
+                                if (finished == total) {
+                                    deleteBranchDocument(branchId, onSuccess, onError)
+                                }
+                            }
+                            .addOnFailureListener {
+                                if (!failed) {
+                                    failed = true
+                                    onError(it)
+                                }
+                            }
+                    }
+                }
+            }
+            .addOnFailureListener { exception ->
+                onError(exception)
+            }
+    }
+
+    private fun deleteBranchDocument(branchId: String, onSuccess: () -> Unit, onError: (Exception) -> Unit) {
+        database.collection(FirestoreProperties.COLLECTION_BRANCHES)
+            .document(branchId)
+            .delete()
+            .addOnSuccessListener {
+                onSuccess()
+            }
+            .addOnFailureListener { error ->
+                onError(error)
+            }
+    }
 }
