@@ -60,4 +60,24 @@ class CheeseBreadController {
 
         return resultMap
     }
+
+    private fun checkBranchExists(
+        branchId: String,
+        onExists: () -> Unit,
+        onError: (Exception) -> Unit
+    ) {
+        database.collection(FirestoreProperties.COLLECTION_BRANCHES)
+            .whereEqualTo(FirestoreProperties.FIELD_BRANCH_ID, branchId)
+            .get()
+            .addOnSuccessListener { querySnapshot ->
+                if (querySnapshot.isEmpty) {
+                    onError(Exception("The selected branch does not exist"))
+                } else {
+                    onExists()
+                }
+            }
+            .addOnFailureListener { error ->
+                onError(error)
+            }
+    }
 }
