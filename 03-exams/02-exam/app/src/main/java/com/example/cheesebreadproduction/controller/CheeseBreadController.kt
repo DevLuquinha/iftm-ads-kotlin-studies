@@ -1,5 +1,7 @@
 package com.example.cheesebreadproduction.controller
 
+import android.util.Log
+import com.example.cheesebreadproduction.model.Branch
 import com.example.cheesebreadproduction.model.CheeseBread
 import com.example.cheesebreadproduction.model.CheeseBreadTypes
 import com.example.cheesebreadproduction.model.FirestoreProperties
@@ -59,6 +61,46 @@ class CheeseBreadController {
         }
 
         return resultMap
+    }
+
+    fun insert(cheeseBread: CheeseBread, onSuccess: () -> Unit, onError: (Exception) -> Unit) {
+        val resultMap = validate(cheeseBread)
+        if (resultMap.isNotEmpty()) {
+            onError(Exception(resultMap.values.first()))
+            return
+        }
+
+        checkBranchExists(
+            cheeseBread.branchId,
+            onExists = {
+                database.collection(FirestoreProperties.COLLECTION_CHEESE_BREADS)
+                    .whereEqualTo(
+                        FirestoreProperties.FIELD_CHEESE_BREAD_ID,
+                        cheeseBread.cheeseBreadId
+                    )
+                    .get()
+                    .addOnSuccessListener { querySnapshot ->
+                        if (!querySnapshot.isEmpty) {
+                            onError(Exception("A cheese bread with this ID already exists"))
+                        } else {
+                            database.collection(FirestoreProperties.COLLECTION_CHEESE_BREADS)
+                                .document(cheeseBread.cheeseBreadId)
+                                .set(cheeseBread)
+                                .addOnSuccessListener {
+                                    onSuccess()
+                                }
+                                .addOnFailureListener { error ->
+                                    onError(error)
+                                }
+                        }
+                    }
+                    .addOnFailureListener { error ->
+                        Log.e("TEST-DEV", "Something went wrong! Error: $error")
+                        onError(error)
+                    }
+            },
+            onError
+        )
     }
 
     private fun checkBranchExists(
