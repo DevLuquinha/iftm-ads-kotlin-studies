@@ -9,11 +9,19 @@ class ReportUtils {
                 it.price
             }
 
-            val mostExpensiveCheeseBreads = cheeseBreads.filter {
+            return cheeseBreads.filter {
                 it.price == mostExpensivePrice
             }
+        }
 
-            return mostExpensiveCheeseBreads
+        fun mostAromatic(cheeseBreads: List<CheeseBread>): List<CheeseBread> {
+            val mostAromatic = cheeseBreads.maxOfOrNull {
+                it.aroma
+            }
+
+            return cheeseBreads.filter {
+                it.aroma == mostAromatic
+            }
         }
     }
 }
