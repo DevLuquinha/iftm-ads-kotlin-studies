@@ -1,7 +1,6 @@
 package com.example.cheesebreadproduction.controller
 
 import android.util.Log
-import com.example.cheesebreadproduction.model.Branch
 import com.example.cheesebreadproduction.model.CheeseBread
 import com.example.cheesebreadproduction.model.CheeseBreadTypes
 import com.example.cheesebreadproduction.model.FirestoreProperties
@@ -33,7 +32,7 @@ class CheeseBreadController {
 
         if (cheeseBread.aroma !in 1..5) {
             resultMap[FirestoreProperties.FIELD_AROMA] =
-                "The aroma note is limited to 1, 2, 3, 4 or 5"
+                "The aroma rating must be between 1 and 5"
         }
 
         if (cheeseBread.appearance !in 1..5) {
@@ -43,7 +42,7 @@ class CheeseBreadController {
 
         if (cheeseBread.regularShape !in 1..5) {
             resultMap[FirestoreProperties.FIELD_REGULAR_SHAPE] =
-                "The regularShape note is limited to 1, 2, 3, 4 or 5"
+                "The regular shape rating is limited to 1, 2, 3, 4 or 5"
         }
 
         if (cheeseBread.flavor !in 1..5) {
@@ -57,7 +56,7 @@ class CheeseBreadController {
         }
 
         if (cheeseBread.branchId.isBlank()) {
-            resultMap[FirestoreProperties.FIELD_BRANCH_ID] = "The branch ID cannot be empty"
+            resultMap[FirestoreProperties.FIELD_BRANCH_ID] = "Select a branch"
         }
 
         return resultMap
