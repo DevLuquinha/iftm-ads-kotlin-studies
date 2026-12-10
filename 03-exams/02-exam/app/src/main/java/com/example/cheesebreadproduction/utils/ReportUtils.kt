@@ -23,5 +23,11 @@ class ReportUtils {
                 it.aroma == mostAromatic
             }
         }
+
+        fun sortedByFlavor(cheeseBreads: List<CheeseBread>): List<CheeseBread>{
+            return cheeseBreads.sortedBy {
+                it.flavor
+            }
+        }
     }
 }
