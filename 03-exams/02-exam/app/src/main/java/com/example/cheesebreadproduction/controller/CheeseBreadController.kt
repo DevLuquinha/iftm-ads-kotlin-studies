@@ -127,6 +127,55 @@ class CheeseBreadController {
         )
     }
 
+    fun findAll(onSuccess: (List<CheeseBread>) -> Unit, onError: (Exception) -> Unit) {
+        database.collection(FirestoreProperties.COLLECTION_CHEESE_BREADS)
+            .get()
+            .addOnSuccessListener { querySnapshot ->
+                val cheeseBreads = mutableListOf<CheeseBread>()
+                for (document in querySnapshot) {
+                    cheeseBreads.add(document.toObject(CheeseBread::class.java))
+                }
+
+                onSuccess(cheeseBreads)
+            }
+            .addOnFailureListener {
+                onError(it)
+            }
+    }
+
+    fun findByBranch(
+        branchId: String,
+        onSuccess: (List<CheeseBread>) -> Unit,
+        onError: (Exception) -> Unit
+    ) {
+        database.collection(FirestoreProperties.COLLECTION_CHEESE_BREADS)
+            .whereEqualTo(FirestoreProperties.FIELD_BRANCH_ID, branchId)
+            .get()
+            .addOnSuccessListener { querySnapshot ->
+                val cheeseBreads = mutableListOf<CheeseBread>()
+                for (document in querySnapshot) {
+                    cheeseBreads.add(document.toObject(CheeseBread::class.java))
+                }
+
+                onSuccess(cheeseBreads)
+            }
+            .addOnFailureListener {
+                onError(it)
+            }
+    }
+
+    fun delete(cheeseBreadId: String, onSuccess: () -> Unit, onError: (Exception) -> Unit) {
+        database.collection(FirestoreProperties.COLLECTION_CHEESE_BREADS)
+            .document(cheeseBreadId)
+            .delete()
+            .addOnSuccessListener {
+                onSuccess()
+            }
+            .addOnFailureListener { error ->
+                onError(error)
+            }
+    }
+
     private fun checkBranchExists(
         branchId: String,
         onExists: () -> Unit,
