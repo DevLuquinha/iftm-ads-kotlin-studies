@@ -24,10 +24,22 @@ class ReportUtils {
             }
         }
 
-        fun sortedByFlavor(cheeseBreads: List<CheeseBread>): List<CheeseBread>{
+        fun sortedByFlavor(cheeseBreads: List<CheeseBread>): List<CheeseBread> {
             return cheeseBreads.sortedBy {
                 it.flavor
             }
+        }
+
+        fun averagePriceOfBranch(cheeseBreads: List<CheeseBread>, branchId: String): Double? {
+            val cheeseBreadsWithBranchId = cheeseBreads.filter {
+                it.branchId == branchId
+            }
+
+            if (cheeseBreadsWithBranchId.isEmpty()) {
+                return null
+            }
+
+            return cheeseBreadsWithBranchId.map { it.price }.average()
         }
     }
 }
