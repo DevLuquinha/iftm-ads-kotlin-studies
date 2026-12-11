@@ -36,18 +36,18 @@ class CheeseBreadController {
         }
 
         if (cheeseBread.appearance !in 1..5) {
-            resultMap[FirestoreProperties.FIELD_APPEARANCE] =
-                "The appearance note is limited to 1, 2, 3, 4 or 5"
+            resultMap[FirestoreProperties.FIELD_APPEARANCE] = 
+                "The appearance rating must be between 1 and 5"
         }
 
         if (cheeseBread.regularShape !in 1..5) {
             resultMap[FirestoreProperties.FIELD_REGULAR_SHAPE] =
-                "The regular shape rating is limited to 1, 2, 3, 4 or 5"
+                "The regular shape rating must be between 1 and 5"
         }
 
         if (cheeseBread.flavor !in 1..5) {
             resultMap[FirestoreProperties.FIELD_FLAVOR] =
-                "The flavor note is limited to 1, 2, 3, 4 or 5"
+                "The flavor rating must be between 1 and 5"
         }
 
         if (cheeseBread.price <= 0) {
