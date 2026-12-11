@@ -25,7 +25,7 @@ No archived branches yet — the 4th semester is the first one taught in Kotlin.
 
 ## 🚧 Current Semester - 4th Period (2026.2)
 
-**Subject:** Mobile Device Programming (PDM). Native Android apps built with Kotlin and XML layouts, moving from single-screen apps to multi-screen CRUDs backed by SQLite.
+**Subject:** Mobile Device Programming (PDM). Native Android apps built with Kotlin, moving from single-screen apps with XML layouts to multi-screen CRUDs backed by SQLite, and then to Jetpack Compose apps backed by Firebase Firestore.
 
 Each folder is an independent Android Studio project with its own Gradle wrapper.
 
@@ -42,10 +42,12 @@ iftm-ads-kotlin-studies/
 │   └── 02-beautiful-matrix/               # Assignment 02 - Matrix exercises
 │       └── resources/                     # Assignment statement, board (Excalidraw + PNG)
 └── 03-exams/                              # Exams and exam studies
-    └── 01-exam/                           # Exam 01 - SQLite CRUD
-        ├── 01-computer-management-study/  # Study project for the exam
-        ├── 02-chocolate-storage/          # Exam project
-        └── resources/                     # Exam statement
+    ├── 01-exam/                           # Exam 01 - SQLite CRUD
+    │   ├── 01-computer-management-study/  # Study project for the exam
+    │   ├── 02-chocolate-storage/          # Exam project
+    │   └── resources/                     # Exam statement
+    └── 02-exam/                           # Exam 02 - Firestore CRUD with Jetpack Compose (exam project)
+        └── resources/                     # Exam statement, data model diagram (Excalidraw + PNG)
 ```
 
 ### 📘 01 - Classroom Projects
@@ -133,15 +135,27 @@ A study project for Exam 01: a customer CRUD (with the computer model and price)
 * **Search** for customers by CPF and chocolates by ID (`find`).
 * **Validation:** amount of cocoa between 20% and 90%.
 
+#### 🧀 02-exam
+
+**Exam 02:** an Android app for the cheese bread production of *Tradição de Minas Gerais*, with branches and their cheese breads stored in **Firebase Firestore** and the UI built with **Jetpack Compose**.
+
+* **MVC:** `model/` (data classes and the `FirestoreProperties` constants), `controller/` (`BranchController` / `CheeseBreadController` with `onSuccess` / `onError` callbacks), and `view/` (Compose screens, components, navigation, and theme).
+* **Full CRUD** for branches and cheese breads, with a user-typed document ID and a duplicate check on insert.
+* **Cascade delete:** deleting a branch first deletes its cheese breads (`whereEqualTo("branchId", ...)`) and only then the branch. The user is told how many cheese breads will be deleted with it.
+* **Validations** in the controllers: `validate` returns a field → message map, shown under each form field. Employees, production, and price must be greater than zero, ratings go from 1 to 5, city and name are required, the type is limited to 3 options, and the cheese bread's branch must exist.
+* **Reports** in `ReportUtils` (`companion object` functions): item counts, the most expensive and the most aromatic cheese breads (with ties), a ranking by flavor, the average price of a branch, and the branch with the most cheese breads with poor appearance.
+* **Compose UI:** `NavHost` navigation, a custom cheese bread color theme (light and dark), clickable star ratings, and a generic `DropdownSelector<T>`.
+* `app/google-services.json` is not versioned, so running the project requires connecting it to your own Firebase project.
+
 ---
 
 ## 🛠️ Technologies
 
 - **Language:** Kotlin
-- **UI Toolkit:** Android Views (XML layouts + ConstraintLayout)
-- **Database:** SQLite (`SQLiteOpenHelper`)
+- **UI Toolkit:** Android Views (XML layouts + ConstraintLayout) and Jetpack Compose (Material 3, Navigation Compose)
+- **Database:** SQLite (`SQLiteOpenHelper`) and Firebase Cloud Firestore
 - **Build Tool:** Gradle 9.5 – 9.6 (Kotlin DSL, version catalog)
-- **Android Gradle Plugin:** 9.3 – 9.4
+- **Android Gradle Plugin:** 9.3 – 9.5
 - **SDK:** compileSdk 37 · minSdk 36
 - **Java Compatibility:** 11
 - **IDE:** Android Studio
@@ -200,7 +214,7 @@ Ainda não há branches arquivadas — o 4º período é o primeiro cursado em K
 
 ## 🚧 Semestre Atual - 4º Período (2026.2)
 
-**Disciplina:** Programação para Dispositivos Móveis (PDM). Aplicativos Android nativos feitos com Kotlin e layouts XML, saindo de apps de uma tela só para CRUDs com várias telas e banco SQLite.
+**Disciplina:** Programação para Dispositivos Móveis (PDM). Aplicativos Android nativos feitos com Kotlin, saindo de apps de uma tela só com layouts XML para CRUDs com várias telas e banco SQLite, e depois para apps em Jetpack Compose com Firebase Firestore.
 
 Cada pasta é um projeto independente do Android Studio, com o seu próprio wrapper do Gradle.
 
@@ -217,10 +231,12 @@ iftm-ads-kotlin-studies/
 │   └── 02-beautiful-matrix/               # Trabalho 02 - Exercícios de matrizes
 │       └── resources/                     # Enunciado e quadro do trabalho (Excalidraw + PNG)
 └── 03-exams/                              # Provas e estudos para provas
-    └── 01-exam/                           # Prova 01 - CRUD com SQLite
-        ├── 01-computer-management-study/  # Projeto de estudo para a prova
-        ├── 02-chocolate-storage/          # Projeto da prova
-        └── resources/                     # Enunciado da prova
+    ├── 01-exam/                           # Prova 01 - CRUD com SQLite
+    │   ├── 01-computer-management-study/  # Projeto de estudo para a prova
+    │   ├── 02-chocolate-storage/          # Projeto da prova
+    │   └── resources/                     # Enunciado da prova
+    └── 02-exam/                           # Prova 02 - CRUD com Firestore e Jetpack Compose (projeto da prova)
+        └── resources/                     # Enunciado e diagrama do modelo de dados (Excalidraw + PNG)
 ```
 
 ### 📘 01 - Projetos de Aula
@@ -308,15 +324,27 @@ Projeto de estudo para a Prova 01: um CRUD de clientes (com o modelo e o preço 
 * **Busca** de clientes por CPF e de chocolates por ID (`find`).
 * **Validação:** quantidade de cacau entre 20% e 90%.
 
+#### 🧀 02-exam
+
+**Prova 02:** um aplicativo Android para a produção de pão de queijo da *Tradição de Minas Gerais*, com as unidades (filiais) e seus pães de queijo guardados no **Firebase Firestore** e a interface feita em **Jetpack Compose**.
+
+* **MVC:** `model/` (data classes e as constantes de `FirestoreProperties`), `controller/` (`BranchController` / `CheeseBreadController` com callbacks `onSuccess` / `onError`) e `view/` (telas, componentes, navegação e tema em Compose).
+* **CRUD completo** de unidades e pães de queijo, com o ID do documento digitado pelo usuário e verificação de duplicidade ao inserir.
+* **Exclusão em cascata:** excluir uma unidade apaga primeiro os pães de queijo dela (`whereEqualTo("branchId", ...)`) e só depois a unidade. O usuário é avisado de quantos pães de queijo serão excluídos junto.
+* **Validações** nos controllers: o `validate` devolve um mapa campo → mensagem, exibido embaixo de cada campo do formulário. Funcionários, produção e preço maiores que zero, notas de 1 a 5, cidade e nome obrigatórios, tipo limitado a 3 opções e a unidade do pão de queijo precisa existir.
+* **Relatórios** no `ReportUtils` (funções em `companion object`): contagem de itens, os pães de queijo mais caros e mais aromáticos (com empates), ranking por sabor, preço médio de uma unidade e a unidade com mais pães de queijo de aparência ruim.
+* **Interface em Compose:** navegação com `NavHost`, tema próprio com as cores do pão de queijo (claro e escuro), notas com estrelas clicáveis e um `DropdownSelector<T>` genérico.
+* O `app/google-services.json` não é versionado, então para rodar o projeto é preciso ligá-lo ao seu próprio projeto do Firebase.
+
 ---
 
 ## 🛠️ Tecnologias
 
 - **Linguagem:** Kotlin
-- **Toolkit de UI:** Android Views (layouts XML + ConstraintLayout)
-- **Banco de Dados:** SQLite (`SQLiteOpenHelper`)
+- **Toolkit de UI:** Android Views (layouts XML + ConstraintLayout) e Jetpack Compose (Material 3, Navigation Compose)
+- **Banco de Dados:** SQLite (`SQLiteOpenHelper`) e Firebase Cloud Firestore
 - **Ferramenta de Build:** Gradle 9.5 – 9.6 (Kotlin DSL, catálogo de versões)
-- **Android Gradle Plugin:** 9.3 – 9.4
+- **Android Gradle Plugin:** 9.3 – 9.5
 - **SDK:** compileSdk 37 · minSdk 36
 - **Compatibilidade Java:** 11
 - **IDE:** Android Studio
