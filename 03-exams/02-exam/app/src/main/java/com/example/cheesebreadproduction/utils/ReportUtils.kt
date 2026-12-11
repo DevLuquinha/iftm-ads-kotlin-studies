@@ -42,5 +42,33 @@ class ReportUtils {
 
             return cheeseBreadsWithBranchId.map { it.price }.average()
         }
+
+        fun branchesWithMostPoorAppearance(
+            cheeseBreads: List<CheeseBread>, branches: List<Branch>
+        ): List<Branch> {
+            var maxBreadsCount = 0
+
+            branches.forEach { branch ->
+                val breadsCount = cheeseBreads.count { cheeseBread ->
+                    cheeseBread.branchId == branch.branchId && cheeseBread.appearance <= 2
+                }
+
+                if (breadsCount > maxBreadsCount) {
+                    maxBreadsCount = breadsCount
+                }
+            }
+
+            if (maxBreadsCount == 0) {
+                return emptyList()
+            }
+
+            return branches.filter { branch ->
+                val breadsCount = cheeseBreads.count { cheeseBread ->
+                    cheeseBread.branchId == branch.branchId && cheeseBread.appearance <= 2
+                }
+
+                breadsCount == maxBreadsCount
+            }
+        }
     }
 }
