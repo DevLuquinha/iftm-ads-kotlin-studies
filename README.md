@@ -36,11 +36,18 @@ iftm-ads-kotlin-studies/
 │   ├── 02-list-exercises/                 # ListView fed by an ArrayAdapter
 │   ├── 03-learning-components/            # Form widgets and screen switching
 │   ├── 04-miscellany-project/             # Passing data between screens with Bundle
-│   └── 05-passing-data-between-screens/   # Parcelable objects and the first SQLite table
+│   ├── 05-passing-data-between-screens/   # Parcelable objects and the first SQLite table
+│   └── 06-learning-jetpack-compose/       # First Jetpack Compose screen
 ├── 02-assignments/                        # Graded assignments
 │   ├── 01-calculator/                     # Assignment 01 - Calculator app
-│   └── 02-beautiful-matrix/               # Assignment 02 - Matrix exercises
-│       └── resources/                     # Assignment statement, board (Excalidraw + PNG)
+│   ├── 02-beautiful-matrix/               # Assignment 02 - Matrix exercises
+│   │   └── resources/                     # Assignment statement, board (Excalidraw + PNG)
+│   ├── 03-toy/                            # Assignment 03 - Room CRUD with Jetpack Compose
+│   │   └── resources/                     # Assignment statement, diagram (Excalidraw + PNG)
+│   ├── 04-employee-management/            # Assignment 04 - Firestore CRUD with a text file backup
+│   │   └── resources/                     # Assignment statement
+│   └── 05-candy-sales/                    # Final assignment - Firestore and Room (in progress)
+│       └── resources/                     # Assignment statement, data model diagram (Excalidraw + PNG)
 └── 03-exams/                              # Exams and exam studies
     ├── 01-exam/                           # Exam 01 - SQLite CRUD
     │   ├── 01-computer-management-study/  # Study project for the exam
@@ -94,6 +101,14 @@ Registers students and lists them on a second screen, first through the intent a
 * **Inserting:** `ContentValues` + `insert`.
 * **Reading:** `rawQuery` and iterating a `Cursor` with `moveToNext()` and `getColumnIndexOrThrow`.
 
+#### 🎨 06-learning-jetpack-compose
+
+First contact with **Jetpack Compose**: the screen is described by `@Composable` functions instead of XML layouts.
+
+* **`setContent`** taking the place of `setContentView`.
+* **Layouts:** `Column` and `Row`, spaced with `Modifier.padding`.
+* A `SQLiteOpenHelper` with a `customer` table and a `Customer` data class, ready for a CRUD.
+
 ### 📝 02 - Assignments
 
 #### 🧮 01-calculator
@@ -113,6 +128,35 @@ Seven matrix exercises from the assignment statement, chosen through an `exercis
 * Searching a value in a matrix with no duplicated values.
 * Dividing each row by its largest element; standard deviation of an array.
 * Showing or hiding views with `isVisible`.
+
+#### 🧸 03-toy
+
+A children's clinic app that registers children and their guardians, with the UI in **Jetpack Compose** and the data in **Room**.
+
+* **Room:** a `Child` `@Entity`, a `@Dao` with `suspend` queries (including `COUNT(*)` and `AVG(childAge)`), and the `@Database`, with KSP generating the code.
+* **MVVM:** `ChildRepository` + `ChildViewModel`, running the queries inside `viewModelScope.launch`.
+* **CRUD** with a list, a form, and a delete confirmation (`AlertDialog`). A duplicated CPF is caught through `SQLiteConstraintException`.
+* **Search** by the child's CPF or by the guardian's CPF (one guardian can have more than one child).
+* **Statistics** on the home screen: number of children and their average age.
+* **Navigation Compose:** a `NavHost` with named routes and a shared `SelectedChild` object to open the form in edit mode.
+
+#### 👔 04-employee-management
+
+An employee management app with the data in **Firebase Firestore** and a backup in a text file on the phone.
+
+* **Firestore CRUD** in `EmployeeRepository`, with the CPF as the document ID and a duplicate check (`whereEqualTo`) before inserting.
+* **Search** by CPF, by name (or part of it), or by sector.
+* **Sectors** picked from a fixed list (`Sectors.ALL`) in a menu, so the same sector is never typed in two different ways.
+* **Statistics:** number of employees, average age, and the highest salary.
+* **Backup:** `BackupRepository` writes every employee to a `.txt` file (`openFileOutput`, one employee per line, fields split by `;`) and can send them back to Firestore.
+* **MVVM** with `EmployeeViewModel`, Compose screens, and Navigation Compose.
+
+#### 🍬 05-candy-sales
+
+**Final assignment (in progress):** a sales app for *Doces Caseiros Inconfidência*, with customers, products, and orders on **Firebase Firestore**, reports, and a backup of all the data into **Room**.
+
+* Firebase connected and the data model designed (diagram in `resources/`).
+* First model class: `Customer`, identified by its CNPJ.
 
 ### 🧪 03 - Exams
 
@@ -153,7 +197,8 @@ A study project for Exam 01: a customer CRUD (with the computer model and price)
 
 - **Language:** Kotlin
 - **UI Toolkit:** Android Views (XML layouts + ConstraintLayout) and Jetpack Compose (Material 3, Navigation Compose)
-- **Database:** SQLite (`SQLiteOpenHelper`) and Firebase Cloud Firestore
+- **Database:** SQLite (`SQLiteOpenHelper`), Room, and Firebase Cloud Firestore
+- **Architecture:** MVVM (Repository + ViewModel) and MVC
 - **Build Tool:** Gradle 9.5 – 9.6 (Kotlin DSL, version catalog)
 - **Android Gradle Plugin:** 9.3 – 9.5
 - **SDK:** compileSdk 37 · minSdk 36
@@ -174,6 +219,8 @@ cd 03-exams/01-exam/02-chocolate-storage
 ```
 
 The APK is generated in `app/build/outputs/apk/debug/`.
+
+> The projects that use Firebase (`04-employee-management`, `05-candy-sales`, and `03-exams/02-exam`) need an `app/google-services.json` from your own Firebase project, since this file is not versioned.
 
 ---
 
@@ -225,11 +272,18 @@ iftm-ads-kotlin-studies/
 │   ├── 02-list-exercises/                 # ListView alimentada por um ArrayAdapter
 │   ├── 03-learning-components/            # Componentes de formulário e troca de telas
 │   ├── 04-miscellany-project/             # Passagem de dados entre telas com Bundle
-│   └── 05-passing-data-between-screens/   # Objetos Parcelable e a primeira tabela SQLite
+│   ├── 05-passing-data-between-screens/   # Objetos Parcelable e a primeira tabela SQLite
+│   └── 06-learning-jetpack-compose/       # Primeira tela em Jetpack Compose
 ├── 02-assignments/                        # Trabalhos avaliativos
 │   ├── 01-calculator/                     # Trabalho 01 - Calculadora
-│   └── 02-beautiful-matrix/               # Trabalho 02 - Exercícios de matrizes
-│       └── resources/                     # Enunciado e quadro do trabalho (Excalidraw + PNG)
+│   ├── 02-beautiful-matrix/               # Trabalho 02 - Exercícios de matrizes
+│   │   └── resources/                     # Enunciado e quadro do trabalho (Excalidraw + PNG)
+│   ├── 03-toy/                            # Trabalho 03 - CRUD com Room e Jetpack Compose
+│   │   └── resources/                     # Enunciado e diagrama (Excalidraw + PNG)
+│   ├── 04-employee-management/            # Trabalho 04 - CRUD com Firestore e backup em arquivo texto
+│   │   └── resources/                     # Enunciado do trabalho
+│   └── 05-candy-sales/                    # Trabalho final - Firestore e Room (em andamento)
+│       └── resources/                     # Enunciado e diagrama do modelo de dados (Excalidraw + PNG)
 └── 03-exams/                              # Provas e estudos para provas
     ├── 01-exam/                           # Prova 01 - CRUD com SQLite
     │   ├── 01-computer-management-study/  # Projeto de estudo para a prova
@@ -283,6 +337,14 @@ Cadastra estudantes e os lista em uma segunda tela, primeiro pela intent e depoi
 * **Inserção:** `ContentValues` + `insert`.
 * **Leitura:** `rawQuery` e iteração de um `Cursor` com `moveToNext()` e `getColumnIndexOrThrow`.
 
+#### 🎨 06-learning-jetpack-compose
+
+Primeiro contato com o **Jetpack Compose**: a tela é descrita por funções `@Composable` em vez de layouts XML.
+
+* **`setContent`** no lugar do `setContentView`.
+* **Layouts:** `Column` e `Row`, espaçados com `Modifier.padding`.
+* Um `SQLiteOpenHelper` com a tabela `customer` e uma data class `Customer`, prontos para um CRUD.
+
 ### 📝 02 - Trabalhos
 
 #### 🧮 01-calculator
@@ -302,6 +364,35 @@ Os sete exercícios de matrizes do enunciado, escolhidos por uma constante `exer
 * Busca de um valor em uma matriz sem valores repetidos.
 * Divisão de cada linha pelo seu maior elemento; desvio padrão de um vetor.
 * Exibir ou esconder views com `isVisible`.
+
+#### 🧸 03-toy
+
+Um aplicativo de clínica infantil que cadastra crianças e seus responsáveis, com a interface em **Jetpack Compose** e os dados no **Room**.
+
+* **Room:** uma `@Entity` `Child`, um `@Dao` com consultas `suspend` (incluindo `COUNT(*)` e `AVG(childAge)`) e o `@Database`, com o KSP gerando o código.
+* **MVVM:** `ChildRepository` + `ChildViewModel`, executando as consultas dentro de `viewModelScope.launch`.
+* **CRUD** com lista, formulário e confirmação de exclusão (`AlertDialog`). CPF duplicado é tratado pela `SQLiteConstraintException`.
+* **Busca** pelo CPF da criança ou pelo CPF do responsável (um responsável pode ter mais de uma criança).
+* **Estatísticas** na tela inicial: número de crianças e a média de idade.
+* **Navigation Compose:** um `NavHost` com rotas nomeadas e um objeto `SelectedChild` compartilhado para abrir o formulário em modo de edição.
+
+#### 👔 04-employee-management
+
+Um aplicativo de gestão de funcionários com os dados no **Firebase Firestore** e um backup em arquivo texto no celular.
+
+* **CRUD no Firestore** no `EmployeeRepository`, com o CPF como ID do documento e verificação de duplicidade (`whereEqualTo`) antes de inserir.
+* **Busca** por CPF, por nome (ou parte dele) ou por setor.
+* **Setores** escolhidos de uma lista fixa (`Sectors.ALL`) em um menu, para o mesmo setor nunca ser digitado de dois jeitos diferentes.
+* **Estatísticas:** número de funcionários, média de idade e o maior salário.
+* **Backup:** o `BackupRepository` grava todos os funcionários em um arquivo `.txt` (`openFileOutput`, um funcionário por linha, campos separados por `;`) e consegue enviá-los de volta ao Firestore.
+* **MVVM** com `EmployeeViewModel`, telas em Compose e Navigation Compose.
+
+#### 🍬 05-candy-sales
+
+**Trabalho final (em andamento):** um aplicativo de vendas para a *Doces Caseiros Inconfidência*, com clientes, produtos e pedidos no **Firebase Firestore**, relatórios e um backup de todos os dados no **Room**.
+
+* Firebase conectado e modelo de dados desenhado (diagrama em `resources/`).
+* Primeira classe do modelo: `Customer`, identificado pelo CNPJ.
 
 ### 🧪 03 - Provas
 
@@ -342,7 +433,8 @@ Projeto de estudo para a Prova 01: um CRUD de clientes (com o modelo e o preço 
 
 - **Linguagem:** Kotlin
 - **Toolkit de UI:** Android Views (layouts XML + ConstraintLayout) e Jetpack Compose (Material 3, Navigation Compose)
-- **Banco de Dados:** SQLite (`SQLiteOpenHelper`) e Firebase Cloud Firestore
+- **Banco de Dados:** SQLite (`SQLiteOpenHelper`), Room e Firebase Cloud Firestore
+- **Arquitetura:** MVVM (Repository + ViewModel) e MVC
 - **Ferramenta de Build:** Gradle 9.5 – 9.6 (Kotlin DSL, catálogo de versões)
 - **Android Gradle Plugin:** 9.3 – 9.5
 - **SDK:** compileSdk 37 · minSdk 36
@@ -363,6 +455,8 @@ cd 03-exams/01-exam/02-chocolate-storage
 ```
 
 O APK é gerado em `app/build/outputs/apk/debug/`.
+
+> Os projetos que usam Firebase (`04-employee-management`, `05-candy-sales` e `03-exams/02-exam`) precisam de um `app/google-services.json` do seu próprio projeto do Firebase, já que esse arquivo não é versionado.
 
 ---
 
