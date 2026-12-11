@@ -9,10 +9,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,6 +27,7 @@ import com.example.cheesebreadproduction.controller.BranchController
 import com.example.cheesebreadproduction.model.Branch
 import com.example.cheesebreadproduction.model.FirestoreProperties
 import com.example.cheesebreadproduction.view.components.AppTopBar
+import com.example.cheesebreadproduction.view.components.FormTextField
 import com.example.cheesebreadproduction.view.navigation.Routes
 import com.example.cheesebreadproduction.view.navigation.SelectedBranch
 
@@ -95,7 +94,7 @@ fun BranchFormScreen(navController: NavController, branchController: BranchContr
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            FormField(
+            FormTextField(
                 label = "Branch ID",
                 value = branchId,
                 onValueChange = { branchId = it },
@@ -104,14 +103,14 @@ fun BranchFormScreen(navController: NavController, branchController: BranchContr
                 enabled = !isEditing
             )
 
-            FormField(
+            FormTextField(
                 label = "City",
                 value = cityName,
                 onValueChange = { cityName = it },
                 errorMessage = errors[FirestoreProperties.FIELD_CITY_NAME]
             )
 
-            FormField(
+            FormTextField(
                 label = "Number of employees",
                 value = employeeCount,
                 onValueChange = { typed -> employeeCount = typed.filter { it.isDigit() } },
@@ -119,7 +118,7 @@ fun BranchFormScreen(navController: NavController, branchController: BranchContr
                 keyboardType = KeyboardType.Number
             )
 
-            FormField(
+            FormTextField(
                 label = "Daily production (kg)",
                 value = dailyProduction,
                 onValueChange = { typed ->
@@ -140,33 +139,4 @@ fun BranchFormScreen(navController: NavController, branchController: BranchContr
             }
         }
     }
-}
-
-@Composable
-private fun FormField(
-    label: String,
-    value: String,
-    onValueChange: (String) -> Unit,
-    errorMessage: String?,
-    helperText: String? = null,
-    keyboardType: KeyboardType = KeyboardType.Text,
-    enabled: Boolean = true
-) {
-    val supportingMessage = errorMessage ?: helperText
-
-    OutlinedTextField(
-        value = value,
-        onValueChange = onValueChange,
-        label = { Text(text = label) },
-        isError = errorMessage != null,
-        supportingText = if (supportingMessage != null) {
-            { Text(text = supportingMessage) }
-        } else {
-            null
-        },
-        singleLine = true,
-        enabled = enabled,
-        keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
-        modifier = Modifier.fillMaxWidth()
-    )
 }
