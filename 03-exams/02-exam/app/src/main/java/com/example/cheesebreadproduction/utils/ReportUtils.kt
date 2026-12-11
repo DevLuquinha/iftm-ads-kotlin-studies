@@ -1,5 +1,6 @@
 package com.example.cheesebreadproduction.utils
 
+import com.example.cheesebreadproduction.model.Branch
 import com.example.cheesebreadproduction.model.CheeseBread
 
 class ReportUtils {
@@ -25,7 +26,7 @@ class ReportUtils {
         }
 
         fun sortedByFlavor(cheeseBreads: List<CheeseBread>): List<CheeseBread> {
-            return cheeseBreads.sortedBy {
+            return cheeseBreads.sortedByDescending {
                 it.flavor
             }
         }
