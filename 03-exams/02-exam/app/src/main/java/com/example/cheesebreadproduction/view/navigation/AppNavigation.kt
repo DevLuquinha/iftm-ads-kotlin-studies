@@ -15,6 +15,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.cheesebreadproduction.controller.BranchController
 import com.example.cheesebreadproduction.controller.CheeseBreadController
 import com.example.cheesebreadproduction.view.components.AppTopBar
+import com.example.cheesebreadproduction.view.screens.BranchFormScreen
 import com.example.cheesebreadproduction.view.screens.BranchListScreen
 import com.example.cheesebreadproduction.view.screens.HomeScreen
 
@@ -46,6 +47,9 @@ fun AppNavigation(branchController: BranchController, cheeseBreadController: Che
                 branchController = branchController,
                 cheeseBreadController = cheeseBreadController
             )
+        }
+        composable(Routes.BRANCH_FORM) {
+            BranchFormScreen(navController = navController, branchController = branchController)
         }
         composable(Routes.CHEESE_BREAD_LIST) {
             PlaceholderScreen(title = "Cheese breads", navController = navController)
