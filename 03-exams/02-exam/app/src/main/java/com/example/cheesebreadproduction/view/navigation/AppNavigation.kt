@@ -17,6 +17,7 @@ import com.example.cheesebreadproduction.controller.CheeseBreadController
 import com.example.cheesebreadproduction.view.components.AppTopBar
 import com.example.cheesebreadproduction.view.screens.BranchFormScreen
 import com.example.cheesebreadproduction.view.screens.BranchListScreen
+import com.example.cheesebreadproduction.view.screens.CheeseBreadListScreen
 import com.example.cheesebreadproduction.view.screens.HomeScreen
 
 object Routes {
@@ -52,7 +53,11 @@ fun AppNavigation(branchController: BranchController, cheeseBreadController: Che
             BranchFormScreen(navController = navController, branchController = branchController)
         }
         composable(Routes.CHEESE_BREAD_LIST) {
-            PlaceholderScreen(title = "Cheese breads", navController = navController)
+            CheeseBreadListScreen(
+                navController = navController,
+                cheeseBreadController = cheeseBreadController,
+                branchController = branchController
+            )
         }
         composable(Routes.REPORTS) {
             PlaceholderScreen(title = "Reports", navController = navController)
