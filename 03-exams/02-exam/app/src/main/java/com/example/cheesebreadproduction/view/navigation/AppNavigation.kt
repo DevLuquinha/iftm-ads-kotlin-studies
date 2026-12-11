@@ -1,25 +1,17 @@
 package com.example.cheesebreadproduction.view.navigation
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.cheesebreadproduction.controller.BranchController
 import com.example.cheesebreadproduction.controller.CheeseBreadController
-import com.example.cheesebreadproduction.view.components.AppTopBar
 import com.example.cheesebreadproduction.view.screens.BranchFormScreen
 import com.example.cheesebreadproduction.view.screens.BranchListScreen
 import com.example.cheesebreadproduction.view.screens.CheeseBreadFormScreen
 import com.example.cheesebreadproduction.view.screens.CheeseBreadListScreen
 import com.example.cheesebreadproduction.view.screens.HomeScreen
+import com.example.cheesebreadproduction.view.screens.ReportsScreen
 
 object Routes {
     const val HOME = "home"
@@ -68,23 +60,11 @@ fun AppNavigation(branchController: BranchController, cheeseBreadController: Che
             )
         }
         composable(Routes.REPORTS) {
-            PlaceholderScreen(title = "Reports", navController = navController)
-        }
-    }
-}
-
-@Composable
-private fun PlaceholderScreen(title: String, navController: NavController) {
-    Scaffold(
-        topBar = { AppTopBar(title = title, onBack = { navController.popBackStack() }) }
-    ) { innerPadding ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(text = "Coming in the next steps")
+            ReportsScreen(
+                navController = navController,
+                branchController = branchController,
+                cheeseBreadController = cheeseBreadController
+            )
         }
     }
 }
