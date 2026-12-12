@@ -46,7 +46,7 @@ iftm-ads-kotlin-studies/
 │   │   └── resources/                     # Assignment statement, diagram (Excalidraw + PNG)
 │   ├── 04-employee-management/            # Assignment 04 - Firestore CRUD with a text file backup
 │   │   └── resources/                     # Assignment statement
-│   └── 05-candy-sales/                    # Final assignment - Firestore and Room (in progress)
+│   └── 05-candy-sales/                    # Final assignment - Firestore with a Room backup
 │       └── resources/                     # Assignment statement, data model diagram (Excalidraw + PNG)
 └── 03-exams/                              # Exams and exam studies
     ├── 01-exam/                           # Exam 01 - SQLite CRUD
@@ -153,10 +153,17 @@ An employee management app with the data in **Firebase Firestore** and a backup 
 
 #### 🍬 05-candy-sales
 
-**Final assignment (in progress):** a sales app for *Doces Caseiros Inconfidência*, with customers, products, and orders on **Firebase Firestore**, reports, and a backup of all the data into **Room**.
+**Final assignment:** a sales app for *Doces Caseiros Inconfidência* (homemade sweets from Minas Gerais), with customers, products, and orders in **Firebase Firestore**, reports, and a backup of all the data in **Room**. The UI is built with **Jetpack Compose**.
 
-* Firebase connected and the data model designed (diagram in `resources/`).
-* First model class: `Customer`, identified by its CNPJ.
+* **MVC:** `model/` (split into `firestore/`, `room/`, and `types/` with the fixed lists), `controller/` (one controller per collection plus the `BackupController`, all with `onSuccess` / `onError` callbacks), `view/` (Compose screens, components, navigation, and theme), and `utils/` (`DateUtils` and `ReportUtils`).
+* **Customers:** CRUD with search by CNPJ, CNPJ and phone masks while typing, and cascade delete (deleting a customer deletes their orders first).
+* **Products:** CRUD with search by candy ID, the candy type, flavor, texture, and packaging picked from fixed lists, and an export switch. A product that is already in an order can't be deleted.
+* **Orders:** an automatic 8-digit code, the date of the sale, several items with their quantities inside the same document (`List<OrderItem>`), the total calculated on the screen, and the list filtered by customer.
+* **Dates** with `kotlinx-datetime`, as shown in class: the order date is saved as ISO text and read back to compare the periods of the reports.
+* **Reports:** customers who bought a candy type, the biggest buyers by value and by quantity (last 30 days), the sales between two dates (DatePicker), the monthly ranking of the last 12 months, the average ticket per candy type, the customers without purchases in the last 3 months, and the customers with incomplete data.
+* **Backup:** copies the customers, products, and orders from Firestore to Room (there, orders and items become two related tables) and shows the saved data.
+* **Validations** in the controllers, shown under each form field.
+* `app/google-services.json` is not versioned, so running the project requires connecting it to your own Firebase project.
 
 ### 🧪 03 - Exams
 
@@ -198,6 +205,7 @@ A study project for Exam 01: a customer CRUD (with the computer model and price)
 - **Language:** Kotlin
 - **UI Toolkit:** Android Views (XML layouts + ConstraintLayout) and Jetpack Compose (Material 3, Navigation Compose)
 - **Database:** SQLite (`SQLiteOpenHelper`), Room, and Firebase Cloud Firestore
+- **Dates:** kotlinx-datetime
 - **Architecture:** MVVM (Repository + ViewModel) and MVC
 - **Build Tool:** Gradle 9.5 – 9.6 (Kotlin DSL, version catalog)
 - **Android Gradle Plugin:** 9.3 – 9.5
@@ -282,7 +290,7 @@ iftm-ads-kotlin-studies/
 │   │   └── resources/                     # Enunciado e diagrama (Excalidraw + PNG)
 │   ├── 04-employee-management/            # Trabalho 04 - CRUD com Firestore e backup em arquivo texto
 │   │   └── resources/                     # Enunciado do trabalho
-│   └── 05-candy-sales/                    # Trabalho final - Firestore e Room (em andamento)
+│   └── 05-candy-sales/                    # Trabalho final - Firestore com backup no Room
 │       └── resources/                     # Enunciado e diagrama do modelo de dados (Excalidraw + PNG)
 └── 03-exams/                              # Provas e estudos para provas
     ├── 01-exam/                           # Prova 01 - CRUD com SQLite
@@ -389,10 +397,17 @@ Um aplicativo de gestão de funcionários com os dados no **Firebase Firestore**
 
 #### 🍬 05-candy-sales
 
-**Trabalho final (em andamento):** um aplicativo de vendas para a *Doces Caseiros Inconfidência*, com clientes, produtos e pedidos no **Firebase Firestore**, relatórios e um backup de todos os dados no **Room**.
+**Trabalho final:** um aplicativo de vendas para a *Doces Caseiros Inconfidência* (doces mineiros caseiros), com clientes, produtos e pedidos no **Firebase Firestore**, relatórios e um backup de todos os dados no **Room**. A interface é feita em **Jetpack Compose**.
 
-* Firebase conectado e modelo de dados desenhado (diagrama em `resources/`).
-* Primeira classe do modelo: `Customer`, identificado pelo CNPJ.
+* **MVC:** `model/` (dividido em `firestore/`, `room/` e `types/` com as listas fixas), `controller/` (um controller por coleção mais o `BackupController`, todos com callbacks `onSuccess` / `onError`), `view/` (telas, componentes, navegação e tema em Compose) e `utils/` (`DateUtils` e `ReportUtils`).
+* **Clientes:** CRUD com busca por CNPJ, máscaras de CNPJ e telefone durante a digitação e exclusão em cascata (excluir um cliente apaga primeiro os pedidos dele).
+* **Produtos:** CRUD com busca pelo ID do doce, tipo, sabor, textura e embalagem escolhidos de listas fixas e um botão de exportação. Um produto que já está em algum pedido não pode ser excluído.
+* **Pedidos:** código automático de 8 dígitos, a data da venda, vários itens com suas quantidades dentro do mesmo documento (`List<OrderItem>`), o total calculado na tela e a lista filtrada por cliente.
+* **Datas** com `kotlinx-datetime`, como mostrado em aula: a data do pedido é salva como texto ISO e lida de volta para comparar os períodos dos relatórios.
+* **Relatórios:** clientes que compraram um tipo de doce, os maiores compradores em valor e em quantidade (últimos 30 dias), as vendas entre duas datas (DatePicker), o ranking mensal dos últimos 12 meses, o ticket médio por tipo de doce, os clientes sem compras nos últimos 3 meses e os clientes com cadastro incompleto.
+* **Backup:** copia os clientes, produtos e pedidos do Firestore para o Room (lá, pedidos e itens viram duas tabelas relacionadas) e mostra os dados salvos.
+* **Validações** nos controllers, exibidas embaixo de cada campo do formulário.
+* O `app/google-services.json` não é versionado, então para rodar o projeto é preciso ligá-lo ao seu próprio projeto do Firebase.
 
 ### 🧪 03 - Provas
 
@@ -434,6 +449,7 @@ Projeto de estudo para a Prova 01: um CRUD de clientes (com o modelo e o preço 
 - **Linguagem:** Kotlin
 - **Toolkit de UI:** Android Views (layouts XML + ConstraintLayout) e Jetpack Compose (Material 3, Navigation Compose)
 - **Banco de Dados:** SQLite (`SQLiteOpenHelper`), Room e Firebase Cloud Firestore
+- **Datas:** kotlinx-datetime
 - **Arquitetura:** MVVM (Repository + ViewModel) e MVC
 - **Ferramenta de Build:** Gradle 9.5 – 9.6 (Kotlin DSL, catálogo de versões)
 - **Android Gradle Plugin:** 9.3 – 9.5
