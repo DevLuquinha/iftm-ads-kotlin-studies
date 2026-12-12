@@ -1,9 +1,9 @@
 package com.example.candysales.controller
 
-import com.example.candysales.model.Customer
-import com.example.candysales.model.Order
-import com.example.candysales.model.OrderItem
-import com.example.candysales.model.Product
+import com.example.candysales.model.firestore.Customer
+import com.example.candysales.model.firestore.Order
+import com.example.candysales.model.firestore.OrderItem
+import com.example.candysales.model.firestore.Product
 import com.example.candysales.model.backup.BackupDao
 import com.example.candysales.model.backup.CustomerEntity
 import com.example.candysales.model.backup.OrderEntity

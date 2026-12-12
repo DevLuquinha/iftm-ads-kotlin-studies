@@ -1,4 +1,4 @@
-package com.example.candysales.model
+package com.example.candysales.model.firestore
 
 data class Customer(
     var cnpj: String = "",

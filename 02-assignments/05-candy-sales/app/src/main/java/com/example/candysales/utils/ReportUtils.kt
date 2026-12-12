@@ -1,7 +1,7 @@
 package com.example.candysales.utils
 
-import com.example.candysales.model.Customer
-import com.example.candysales.model.Order
+import com.example.candysales.model.firestore.Customer
+import com.example.candysales.model.firestore.Order
 import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 

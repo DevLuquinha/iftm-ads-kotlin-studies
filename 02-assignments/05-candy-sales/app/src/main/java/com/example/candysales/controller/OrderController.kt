@@ -1,8 +1,8 @@
 package com.example.candysales.controller
 
 import android.util.Log
-import com.example.candysales.model.FirestoreProperties
-import com.example.candysales.model.Order
+import com.example.candysales.model.firestore.FirestoreProperties
+import com.example.candysales.model.firestore.Order
 import com.example.candysales.utils.DateUtils
 import com.google.firebase.Firebase
 import com.google.firebase.firestore.firestore

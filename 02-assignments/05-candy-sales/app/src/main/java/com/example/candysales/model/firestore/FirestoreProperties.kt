@@ -1,4 +1,4 @@
-package com.example.candysales.model
+package com.example.candysales.model.firestore
 
 object FirestoreProperties {
     const val COLLECTION_CUSTOMERS = "customers"
