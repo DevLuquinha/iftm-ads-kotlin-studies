@@ -8,12 +8,12 @@ import com.example.candysales.controller.BackupController
 import com.example.candysales.controller.CustomerController
 import com.example.candysales.controller.OrderController
 import com.example.candysales.controller.ProductController
+import com.example.candysales.view.screens.BackupScreen
 import com.example.candysales.view.screens.CustomerFormScreen
 import com.example.candysales.view.screens.CustomerListScreen
 import com.example.candysales.view.screens.HomeScreen
 import com.example.candysales.view.screens.OrderFormScreen
 import com.example.candysales.view.screens.OrderListScreen
-import com.example.candysales.view.screens.PlaceholderScreen
 import com.example.candysales.view.screens.ProductFormScreen
 import com.example.candysales.view.screens.ProductListScreen
 import com.example.candysales.view.screens.ReportsScreen
@@ -88,7 +88,7 @@ fun AppNavigation(
             )
         }
         composable(Routes.BACKUP) {
-            PlaceholderScreen(navController = navController, title = "Backup")
+            BackupScreen(navController = navController, backupController = backupController)
         }
     }
 }
