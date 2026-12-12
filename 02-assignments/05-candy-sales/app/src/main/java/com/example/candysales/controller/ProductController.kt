@@ -33,6 +33,8 @@ class ProductController {
 
         if (product.texture !in Textures.ALL) {
             resultMap[FirestoreProperties.FIELD_TEXTURE] = "Select a texture"
+        } else if (product.candyType == CandyTypes.RAPADURA && product.texture != Textures.BAR) {
+            resultMap[FirestoreProperties.FIELD_TEXTURE] = "Rapadura is always sold as a bar"
         }
 
         if (product.packagingType !in PackagingTypes.ALL) {
