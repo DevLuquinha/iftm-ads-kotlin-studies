@@ -16,6 +16,7 @@ import com.example.candysales.view.screens.OrderListScreen
 import com.example.candysales.view.screens.PlaceholderScreen
 import com.example.candysales.view.screens.ProductFormScreen
 import com.example.candysales.view.screens.ProductListScreen
+import com.example.candysales.view.screens.ReportsScreen
 
 object Routes {
     const val HOME = "home"
@@ -80,7 +81,11 @@ fun AppNavigation(
             )
         }
         composable(Routes.REPORTS) {
-            PlaceholderScreen(navController = navController, title = "Reports")
+            ReportsScreen(
+                navController = navController,
+                customerController = customerController,
+                orderController = orderController
+            )
         }
         composable(Routes.BACKUP) {
             PlaceholderScreen(navController = navController, title = "Backup")
