@@ -1,0 +1,61 @@
+package com.example.candysales.view.navigation
+
+import androidx.compose.runtime.Composable
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.example.candysales.controller.BackupController
+import com.example.candysales.controller.CustomerController
+import com.example.candysales.controller.OrderController
+import com.example.candysales.controller.ProductController
+import com.example.candysales.view.screens.HomeScreen
+import com.example.candysales.view.screens.PlaceholderScreen
+
+object Routes {
+    const val HOME = "home"
+    const val CUSTOMER_LIST = "customer_list"
+    const val CUSTOMER_FORM = "customer_form"
+    const val PRODUCT_LIST = "product_list"
+    const val PRODUCT_FORM = "product_form"
+    const val ORDER_LIST = "order_list"
+    const val ORDER_FORM = "order_form"
+    const val REPORTS = "reports"
+    const val BACKUP = "backup"
+}
+
+@Composable
+fun AppNavigation(
+    customerController: CustomerController,
+    productController: ProductController,
+    orderController: OrderController,
+    backupController: BackupController
+) {
+    val navController = rememberNavController()
+
+    NavHost(navController = navController, startDestination = Routes.HOME) {
+        composable(Routes.HOME) {
+            HomeScreen(
+                navController = navController,
+                customerController = customerController,
+                productController = productController,
+                orderController = orderController
+            )
+        }
+
+        composable(Routes.CUSTOMER_LIST) {
+            PlaceholderScreen(navController = navController, title = "Customers")
+        }
+        composable(Routes.PRODUCT_LIST) {
+            PlaceholderScreen(navController = navController, title = "Products")
+        }
+        composable(Routes.ORDER_LIST) {
+            PlaceholderScreen(navController = navController, title = "Orders")
+        }
+        composable(Routes.REPORTS) {
+            PlaceholderScreen(navController = navController, title = "Reports")
+        }
+        composable(Routes.BACKUP) {
+            PlaceholderScreen(navController = navController, title = "Backup")
+        }
+    }
+}
