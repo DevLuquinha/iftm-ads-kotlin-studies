@@ -4,44 +4,45 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.example.candysales.ui.theme.CandySalesTheme
+import androidx.room.Room
+import com.example.candysales.controller.BackupController
+import com.example.candysales.controller.CustomerController
+import com.example.candysales.controller.OrderController
+import com.example.candysales.controller.ProductController
+import com.example.candysales.model.room.BackupDatabase
+import com.example.candysales.view.navigation.AppNavigation
+import com.example.candysales.view.theme.CandySalesTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
+        val database = Room.databaseBuilder(
+            applicationContext,
+            BackupDatabase::class.java,
+            BackupDatabase.DB_NAME
+        ).build()
+
+        val customerController = CustomerController()
+        val productController = ProductController()
+        val orderController = OrderController()
+        val backupController = BackupController(
+            database.backupDao(),
+            customerController,
+            productController,
+            orderController
+        )
+
         setContent {
             CandySalesTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                AppNavigation(
+                    customerController = customerController,
+                    productController = productController,
+                    orderController = orderController,
+                    backupController = backupController
+                )
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    CandySalesTheme {
-        Greeting("Android")
     }
 }
