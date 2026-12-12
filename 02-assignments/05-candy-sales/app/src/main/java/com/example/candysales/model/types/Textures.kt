@@ -1,4 +1,4 @@
-package com.example.candysales.model
+package com.example.candysales.model.types
 
 object Textures {
     const val CREAMY = "Creamy"

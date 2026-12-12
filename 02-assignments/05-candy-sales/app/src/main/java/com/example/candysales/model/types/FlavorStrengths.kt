@@ -1,4 +1,4 @@
-package com.example.candysales.model
+package com.example.candysales.model.types
 
 object FlavorStrengths {
     const val MILD = "Mild"
