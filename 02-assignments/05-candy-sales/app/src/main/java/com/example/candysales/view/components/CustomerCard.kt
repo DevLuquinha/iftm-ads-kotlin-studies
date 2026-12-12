@@ -14,15 +14,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.candysales.model.firestore.Customer
 
-fun formatCnpj(cnpj: String): String {
-    if (cnpj.length != 14) {
-        return cnpj
-    }
-
-    return cnpj.substring(0, 2) + "." + cnpj.substring(2, 5) + "." + cnpj.substring(5, 8) +
-        "/" + cnpj.substring(8, 12) + "-" + cnpj.substring(12, 14)
-}
-
 fun showOrEmpty(value: String): String {
     return value.ifBlank { "Not informed" }
 }

@@ -38,6 +38,7 @@ import com.example.candysales.controller.CustomerController
 import com.example.candysales.controller.OrderController
 import com.example.candysales.model.firestore.Customer
 import com.example.candysales.view.components.AppTopBar
+import com.example.candysales.view.components.CnpjVisualTransformation
 import com.example.candysales.view.components.CustomerCard
 import com.example.candysales.view.navigation.Routes
 import com.example.candysales.view.navigation.SelectedCustomer
@@ -125,6 +126,7 @@ fun CustomerListScreen(
                     label = { Text(text = "Search by CNPJ") },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    visualTransformation = CnpjVisualTransformation(),
                     modifier = Modifier.weight(1f)
                 )
                 Button(onClick = { search() }) {

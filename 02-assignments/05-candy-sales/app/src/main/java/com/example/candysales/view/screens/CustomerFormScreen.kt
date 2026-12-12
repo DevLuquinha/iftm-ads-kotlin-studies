@@ -27,6 +27,7 @@ import com.example.candysales.controller.CustomerController
 import com.example.candysales.model.firestore.Customer
 import com.example.candysales.model.firestore.FirestoreProperties
 import com.example.candysales.view.components.AppTopBar
+import com.example.candysales.view.components.CnpjVisualTransformation
 import com.example.candysales.view.components.FormTextField
 import com.example.candysales.view.navigation.Routes
 import com.example.candysales.view.navigation.SelectedCustomer
@@ -105,7 +106,8 @@ fun CustomerFormScreen(navController: NavController, customerController: Custome
                 errorMessage = errors[FirestoreProperties.FIELD_CNPJ],
                 helperText = if (isEditing) "The CNPJ cannot be changed" else "Only numbers (14 digits)",
                 keyboardType = KeyboardType.Number,
-                enabled = !isEditing
+                enabled = !isEditing,
+                visualTransformation = CnpjVisualTransformation()
             )
 
             FormTextField(
