@@ -4,11 +4,11 @@ import com.example.candysales.model.firestore.Customer
 import com.example.candysales.model.firestore.Order
 import com.example.candysales.model.firestore.OrderItem
 import com.example.candysales.model.firestore.Product
-import com.example.candysales.model.backup.BackupDao
-import com.example.candysales.model.backup.CustomerEntity
-import com.example.candysales.model.backup.OrderEntity
-import com.example.candysales.model.backup.OrderItemEntity
-import com.example.candysales.model.backup.ProductEntity
+import com.example.candysales.model.room.BackupDao
+import com.example.candysales.model.room.CustomerEntity
+import com.example.candysales.model.room.OrderEntity
+import com.example.candysales.model.room.OrderItemEntity
+import com.example.candysales.model.room.ProductEntity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

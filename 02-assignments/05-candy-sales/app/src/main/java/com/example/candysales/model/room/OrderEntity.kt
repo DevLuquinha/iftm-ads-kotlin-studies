@@ -1,4 +1,4 @@
-package com.example.candysales.model.backup
+package com.example.candysales.model.room
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey

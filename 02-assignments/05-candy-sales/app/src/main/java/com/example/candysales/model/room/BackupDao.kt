@@ -1,4 +1,4 @@
-package com.example.candysales.model.backup
+package com.example.candysales.model.room
 
 import androidx.room.Dao
 import androidx.room.Insert
