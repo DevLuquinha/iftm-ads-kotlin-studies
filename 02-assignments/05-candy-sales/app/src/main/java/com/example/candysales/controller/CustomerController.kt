@@ -16,8 +16,6 @@ class CustomerController {
             resultMap[FirestoreProperties.FIELD_CNPJ] = "The CNPJ cannot be empty"
         } else if (customer.cnpj.length != 14 || !customer.cnpj.all { it.isDigit() }) {
             resultMap[FirestoreProperties.FIELD_CNPJ] = "The CNPJ must have exactly 14 digits"
-        } else if (!hasValidCheckDigits(customer.cnpj)) {
-            resultMap[FirestoreProperties.FIELD_CNPJ] = "This CNPJ is not valid"
         }
 
         if (customer.name.isBlank()) {
@@ -166,30 +164,5 @@ class CustomerController {
 
     private fun isValidPhone(phone: String): Boolean {
         return phone.all { it.isDigit() } && phone.length in 10..11
-    }
-
-    private fun hasValidCheckDigits(cnpj: String): Boolean {
-        val digits = cnpj.map { it.digitToInt() }
-        if (digits.distinct().size == 1) {
-            return false
-        }
-
-        val firstWeights = listOf(5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2)
-        val secondWeights = listOf(6) + firstWeights
-
-        val firstCheckDigit = calculateCheckDigit(digits.take(12), firstWeights)
-        val secondCheckDigit = calculateCheckDigit(digits.take(13), secondWeights)
-
-        return digits[12] == firstCheckDigit && digits[13] == secondCheckDigit
-    }
-
-    private fun calculateCheckDigit(digits: List<Int>, weights: List<Int>): Int {
-        var sum = 0
-        for (i in digits.indices) {
-            sum += digits[i] * weights[i]
-        }
-
-        val remainder = sum % 11
-        return if (remainder < 2) 0 else 11 - remainder
     }
 }
