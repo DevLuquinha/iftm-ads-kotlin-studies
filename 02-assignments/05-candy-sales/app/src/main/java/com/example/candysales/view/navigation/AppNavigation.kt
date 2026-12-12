@@ -8,6 +8,8 @@ import com.example.candysales.controller.BackupController
 import com.example.candysales.controller.CustomerController
 import com.example.candysales.controller.OrderController
 import com.example.candysales.controller.ProductController
+import com.example.candysales.view.screens.CustomerFormScreen
+import com.example.candysales.view.screens.CustomerListScreen
 import com.example.candysales.view.screens.HomeScreen
 import com.example.candysales.view.screens.PlaceholderScreen
 
@@ -43,7 +45,14 @@ fun AppNavigation(
         }
 
         composable(Routes.CUSTOMER_LIST) {
-            PlaceholderScreen(navController = navController, title = "Customers")
+            CustomerListScreen(
+                navController = navController,
+                customerController = customerController,
+                orderController = orderController
+            )
+        }
+        composable(Routes.CUSTOMER_FORM) {
+            CustomerFormScreen(navController = navController, customerController = customerController)
         }
         composable(Routes.PRODUCT_LIST) {
             PlaceholderScreen(navController = navController, title = "Products")
