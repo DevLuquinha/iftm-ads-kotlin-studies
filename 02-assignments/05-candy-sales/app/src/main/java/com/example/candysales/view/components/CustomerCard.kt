@@ -40,8 +40,8 @@ fun CustomerCard(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-            Text(text = "Phone: ${showOrEmpty(customer.phone)}")
-            Text(text = "WhatsApp: ${showOrEmpty(customer.whatsapp)}")
+            Text(text = "Phone: ${showOrEmpty(formatPhone(customer.phone))}")
+            Text(text = "WhatsApp: ${showOrEmpty(formatPhone(customer.whatsapp))}")
             Text(text = "Instagram: ${showOrEmpty(customer.instagram)}")
             Text(text = "Address: ${showOrEmpty(customer.address)}")
 

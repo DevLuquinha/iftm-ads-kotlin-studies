@@ -29,6 +29,7 @@ import com.example.candysales.model.firestore.FirestoreProperties
 import com.example.candysales.view.components.AppTopBar
 import com.example.candysales.view.components.CnpjVisualTransformation
 import com.example.candysales.view.components.FormTextField
+import com.example.candysales.view.components.PhoneVisualTransformation
 import com.example.candysales.view.navigation.Routes
 import com.example.candysales.view.navigation.SelectedCustomer
 
@@ -123,7 +124,8 @@ fun CustomerFormScreen(navController: NavController, customerController: Custome
                 onValueChange = { typed -> phone = typed.filter { it.isDigit() }.take(11) },
                 errorMessage = errors[FirestoreProperties.FIELD_PHONE],
                 helperText = "Area code + number, only digits",
-                keyboardType = KeyboardType.Phone
+                keyboardType = KeyboardType.Phone,
+                visualTransformation = PhoneVisualTransformation()
             )
 
             FormTextField(
@@ -132,7 +134,8 @@ fun CustomerFormScreen(navController: NavController, customerController: Custome
                 onValueChange = { typed -> whatsapp = typed.filter { it.isDigit() }.take(11) },
                 errorMessage = errors[FirestoreProperties.FIELD_WHATSAPP],
                 helperText = "Area code + number, only digits",
-                keyboardType = KeyboardType.Phone
+                keyboardType = KeyboardType.Phone,
+                visualTransformation = PhoneVisualTransformation()
             )
 
             FormTextField(
